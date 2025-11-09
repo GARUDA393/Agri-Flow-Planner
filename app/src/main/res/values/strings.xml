@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Add your app name here -->
+    <string name="app_name">Agri-Flow Planner</string>
+
+    <!-- This array resolves the 'priority_options' symbol error in MainActivity.java -->
+    <string-array name="priority_options">
+        <item>Critical (Pest/Watering)</item>
+        <item>Routine (Fertilizing/Weeding)</item>
+        <item>Planning (Research/Ordering)</item>
+    </string-array>
+</resources>
