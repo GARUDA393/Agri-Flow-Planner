@@ -10,10 +10,18 @@
     tools:context=".MainActivity">
 
     <!-- Header -->
+    <ImageView
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:src="@mipmap/ic_launcher"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="8dp"
+        android:contentDescription="Agri-Flow App Icon" />
+
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Agri-Flow Planner"
+        android:text="Agri-Flow Scheduler"
         android:textSize="28sp"
         android:textStyle="bold"
         android:textColor="#388E3C"
@@ -38,12 +46,13 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="1. Plan New Activity"
+                android:text="1. Schedule New Activity"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 android:textColor="#333333"
                 android:layout_marginBottom="8dp" />
 
+            <!-- Task Name -->
             <EditText
                 android:id="@+id/edit_text_task_name"
                 android:layout_width="match_parent"
@@ -54,30 +63,49 @@
                 android:padding="10dp"
                 android:layout_marginBottom="8dp"/>
 
+            <!-- Priority Spinner -->
             <Spinner
                 android:id="@+id/spinner_priority"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="10dp"
                 android:background="@drawable/spinner_background"
-                android:layout_marginBottom="8dp"/>
+                android:layout_marginBottom="16dp"/>
 
-            <EditText
-                android:id="@+id/edit_text_time"
+            <!-- Date Selection (New) -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Estimated Time (minutes)"
-                android:inputType="number"
-                android:text="45"
-                android:background="@drawable/edit_text_border"
-                android:padding="10dp"
-                android:layout_marginBottom="16dp"/>
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:id="@+id/text_view_scheduled_date"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Scheduled Date: YYYY-MM-DD"
+                    android:textSize="16sp"
+                    android:textColor="#555555"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"/>
+
+                <Button
+                    android:id="@+id/button_pick_date"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pick Date"
+                    android:backgroundTint="#66BB6A"
+                    android:textColor="@android:color/white"/>
+
+            </LinearLayout>
 
             <Button
                 android:id="@+id/button_add_task"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Add Activity"
+                android:text="Schedule Activity"
                 android:backgroundTint="#8BC34A"
                 android:textColor="@android:color/white"
                 android:textStyle="bold"/>
@@ -85,11 +113,11 @@
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-    <!-- Task List (Simple display in this layout, typically a ListView/RecyclerView) -->
+    <!-- Task List (Simple display in this layout, improved interactivity in Java) -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="2. Activity List (Select to Focus)"
+        android:text="2. Scheduled Activity List (Tap for Details)"
         android:textSize="20sp"
         android:textStyle="bold"
         android:textColor="#333333"
@@ -105,66 +133,6 @@
         android:padding="4dp"
         android:background="@drawable/list_background"/>
 
-    <!-- 3. Current Focus Session (Timer) -->
-    <LinearLayout
-        android:id="@+id/timer_container"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp"
-        android:background="#E8F5E9"
-        android:gravity="center_horizontal">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="3. Current Focus Session"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:textColor="#1B5E20"
-            android:layout_marginBottom="8dp" />
-
-        <TextView
-            android:id="@+id/text_view_timer"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="00:00"
-            android:textSize="72sp"
-            android:textColor="#004D40"
-            android:fontFamily="sans-serif-thin"
-            android:layout_marginBottom="16dp" />
-
-        <TextView
-            android:id="@+id/text_view_current_task"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Select an activity to begin."
-            android:textSize="18sp"
-            android:textColor="#555555"
-            android:layout_marginBottom="16dp" />
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center">
-
-            <Button
-                android:id="@+id/button_start_pause"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Start"
-                android:backgroundTint="#4CAF50"
-                android:layout_marginEnd="16dp" />
-
-            <Button
-                android:id="@+id/button_finish"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Finish &amp; Log"
-                android:enabled="false"
-                android:backgroundTint="#F44336" />
-        </LinearLayout>
-    </LinearLayout>
+    <!-- The original Timer/Focus section (3.) has been removed as requested. -->
 
 </LinearLayout>
